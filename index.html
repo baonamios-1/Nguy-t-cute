@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile Mini Game 💖</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .card {
+      background: #ffffff;
+      padding: 30px 25px;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      width: 100%;
+      max-width: 380px;
+      text-align: center;
+    }
+
+    .avatar {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      background: #ffe3e8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 40px;
+      margin: 0 auto 15px;
+      border: 3px solid #ff6b81;
+    }
+
+    h2 {
+      color: #333;
+      font-size: 20px;
+      margin-bottom: 20px;
+    }
+
+    .level-tag {
+      display: inline-block;
+      background: #ff6b81;
+      color: #fff;
+      padding: 4px 12px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: bold;
+      margin-bottom: 12px;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid #ddd;
+      border-radius: 10px;
+      outline: none;
+      font-size: 15px;
+      text-align: center;
+      margin-bottom: 15px;
+    }
+
+    input[type="text"]:focus {
+      border-color: #ff6b81;
+    }
+
+    .btn {
+      background: #ff6b81;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 10px;
+    }
+
+    .btn-option {
+      flex: 1;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .btn-yes {
+      background: #ff6b81;
+      color: white;
+    }
+
+    .btn-no {
+      background: #f1f2f6;
+      color: #2f3542;
+    }
+
+    .error-msg {
+      color: #ff4757;
+      font-size: 13px;
+      margin-top: 10px;
+      display: none;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .reward-box {
+      font-size: 24px;
+      font-weight: bold;
+      color: #ff6b81;
+      animation: pop 0.4s ease-out;
+    }
+
+    @keyframes pop {
+      0% { transform: scale(0.5); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <!-- Level 1 -->
+    <div id="level1">
+      <div class="avatar">🤡</div>
+      <span class="level-tag">LEVEL 1</span>
+      <h2>Anh sinh ngày tháng bao nhiêu?</h2>
+      <input type="text" id="ans1" placeholder="Nhập ngày tháng...">
+      <button class="btn" onclick="checkLevel1()">Tiếp tục 🚀</button>
+      <div class="error-msg" id="err1">Sai rùi nha! Thử lại đi 😜</div>
+    </div>
+
+    <!-- Level 2 -->
+    <div id="level2" class="hidden">
+      <div class="avatar">🥰</div>
+      <span class="level-tag">LEVEL 2</span>
+      <h2>Em yêu anh không?</h2>
+      <div class="btn-group">
+        <button class="btn-option btn-yes" onclick="finishGame()">Coá</button>
+        <button class="btn-option btn-no" onclick="checkLevel2Wrong()">Không 🐧</button>
+      </div>
+      <div class="error-msg" id="err2">Chọn lại đi nhanh lên! 😡</div>
+    </div>
+
+    <!-- Reward -->
+    <div id="reward" class="hidden">
+      <div class="avatar">🎁</div>
+      <span class="level-tag">PHẦN THƯỞNG</span>
+      <div class="reward-box">
+        Nó cái nịt ạ hihihi em đã bị lừa nhưng mà yeu em moah moah🎀
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function checkLevel1() {
+      const val = document.getElementById('ans1').value.trim();
+      // Chỉ đúng khi nhập 2/3
+      if (val === '2/3') {
+        document.getElementById('level1').classList.add('hidden');
+        document.getElementById('level2').classList.remove('hidden');
+      } else {
+        document.getElementById('err1').style.display = 'block';
+      }
+    }
+
+    function checkLevel2Wrong() {
+      // Khi chọn "Không 🐧" sẽ hiện thông báo lỗi
+      document.getElementById('err2').style.display = 'block';
+    }
+
+    function finishGame() {
+      // Khi chọn "Coá" mới chuyển qua phần thưởng
+      document.getElementById('level2').classList.add('hidden');
+      document.getElementById('reward').classList.remove('hidden');
+    }
+  </script>
+
+</body>
+</html>
